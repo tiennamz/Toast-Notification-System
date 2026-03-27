@@ -1,0 +1,144 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing:border-box ;
+    font-family: sans-serif;
+}
+body{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 900px;
+    background-color: rgba(0, 0, 0, 0.881);
+}
+.action{
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 10px;
+    justify-items: center; 
+    align-items: center;
+    border: solid 2px #1F242A;
+    width: 300px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #15191F;
+}
+button{
+    width: 100px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 8px;
+    text-align: center;
+}
+#success {
+  background-color: #1D9E75;
+  border: 1.5px solid #0F6E56;
+  color: #E1F5EE;
+}
+
+#error {
+  background-color: #A32D2D;
+  border: 1.5px solid #791F1F;
+  color: #FCEBEB;
+}
+
+#infor {
+  background-color: #185FA5;
+  border: 1.5px solid #0C447C;
+  color: #E6F1FB;
+}
+
+#warning {
+  background-color: #BA7517;
+  border: 1.5px solid #854F0B;
+  color: #FAEEDA;
+}
+h3{
+    color: #fff;
+    margin: 10px 0;
+    width: 200px;
+}
+h1{
+    background: linear-gradient(135deg, #f3f3f3, #383636);
+}
+.notifications{
+  position: fixed;
+  top: 30px;
+  right: 30px;
+}
+.toast{
+  position: relative;
+  padding: 10px;
+  margin-bottom: 10px;
+  width: 400px;
+  display: grid;
+  grid-template-columns: 70px 1fr 70px;
+  text-align: left;
+  border-radius: 4px;
+  color: #fff;
+ 
+  animation: show 0.3s ease forwards;
+}
+.toast i{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 30px;
+
+}
+.toast span, .x{
+  color: #fff;
+  opacity: 0.6;
+}
+.toast .title{
+  font-size: large;
+  font-weight: bold;
+}
+@keyframes show{
+  0%{
+    transform: translateX(100%);
+  }
+  40%{
+    transform: translateX(-5%);
+
+  }
+  100%{
+    transform: translateX(-10%);
+  }
+}
+.toast::before{
+  position: absolute;
+  bottom: 0 ;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color);
+  content: ' ';
+  animation: timeOut 3s linear 1 forwards;
+}
+@keyframes timeOut{
+  to{
+    width: 0;
+  }
+}
+.toast.success {
+  --color: #1D9E75;
+  background-image: linear-gradient(to right, #1D9E75, #15191F 40%);
+}
+.toast.error {
+  --color: #E05252;
+  background-image: linear-gradient(to right, #C0392B, #15191F 40%);
+}
+
+.toast.infor {
+  --color: #3498DB;
+  background-image: linear-gradient(to right, #185FA5, #15191F 40%);
+}
+
+.toast.warning {
+  --color: #F39C12;
+  background-image: linear-gradient(to right, #BA7517, #15191F 40%);
+}
